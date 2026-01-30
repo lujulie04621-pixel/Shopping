@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shop.Mapper.FoodMapper">
+
+    <select id="foodget">
+        select * from foods where id in
+        <foreach collection="list" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
+
+    <select id="seekByname">
+        select * from foods
+        <where>
+            <if test="name != null and name.trim()!=''">
+                and name like concat('%',#{name},'%')
+            </if>
+        </where>
+    </select>
+
+    <update id="updateStock">
+        update foods
+        set stock = stock - #{quantity}
+        where id = #{id} and stock >= #{quantity}
+    </update>
+    
+    <select id="countCategoryByid" resultType="java.lang.Integer">
+        select count(*) from foods
+        where category_id in
+        <foreach collection="list" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
+
+
+</mapper>

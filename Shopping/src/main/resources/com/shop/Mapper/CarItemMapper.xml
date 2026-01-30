@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shop.Mapper.CarItemMapper">
+    <insert id="additem">
+        insert into cartitems(user_id,food_id,quantity,selected)
+        values (#{userId},#{foodId},#{quantity},#{selected})
+    </insert>
+    
+    <delete id="removeByid">
+        delete from cartitems where id in
+        <foreach collection="list" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <update id="updateItem">
+        update cartitems
+        <set>
+            <if test="userId !=null">user_id = #{userId},</if>
+            <if test="foodId !=null">food_id = #{foodId},</if>
+            <if test="quantity !=null">quantity = #{quantity},</if>
+            <if test="selected !=null">selected = #{selected},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="seekByid">
+        select * from cartitems where id in
+        <foreach collection="list" item="id" separator="," open="(" close=")">
+         #{id}
+        </foreach>
+    </select>
+
+    <select id="seekAll">
+        select * from cartitems
+    </select>
+
+    <select id="querySelectedItems">
+        select * from cartItems where user_id = #{userId} and selected = 1
+    </select>
+
+    <delete id="deleteSelectedItems">
+        delete from cartitems where user_id = #{userId} and id in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="selectIds">
+        select * from cartitems where user_id = #{userId} and food_id = #{foodId}
+    </select>
+</mapper>

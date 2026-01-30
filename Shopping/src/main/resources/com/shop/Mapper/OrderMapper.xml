@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shop.Mapper.OrderMapper">
+    <insert id="addOrder">
+        insert into orders(user_id,total_amount,actual_amount,status,create_time,pay_time)
+        values (#{userId},#{totalAmount},#{actualAmount},#{status},#{createTime},#{payTime})
+    </insert>
+
+    <delete id="removeByid">
+        delete from orders where id in
+        <foreach collection="list" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <update id="update">
+        UPDATE orders
+        <set>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="totalAmount != null">total_amount = #{totalAmount},</if>
+            <if test="actualAmount != null">actual_amount = #{actualAmount},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="payTime != null">pay_time = #{payTime},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <select id="seekById">
+        select * from orders where id in
+        <foreach collection="list" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </select>
+</mapper>
